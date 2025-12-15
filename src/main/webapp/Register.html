@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>User Registration</title>
+</head>
+<body>
+	<h3 align="center">New User Registration</h3>
+	<form method="post" action="./RegisterServlet">
+		<table border="1" align="center">
+			<tr><th>First Name</th><td><input type="text" name="fname" required></td></tr>
+			<tr><th>Last Name</th><td><input type="text" name="lname" required></td></tr>
+			<tr><th>Email</th><td><input type="email" name="email" required></td></tr>
+			<tr><th>Password</th><td><input type="password" name="pass" required></td></tr>
+			<tr><th>Mobile</th><td><input type="number" name="mobile" required></td></tr>
+			<tr><th>Address</th><td><textarea name="address" rows="3"></textarea></td></tr>
+			<tr>
+				<th><input type="submit" value="Register"></th>
+				<td><input type="reset" value="Clear"></td>
+			</tr>
+		</table>
+	</form>
+	<p align="center">Already have an account? <a href="Login.jsp">Login Here</a></p>
+	
+	<%-- Displaying Registration Error if present --%>
+	<% 
+		String error = (String) request.getAttribute("regError");
+		if (error != null) {
+			out.println("<p style='color:red;' align='center'>" + error + "</p>");
+		}
+	%>
+</body>
+</html>
